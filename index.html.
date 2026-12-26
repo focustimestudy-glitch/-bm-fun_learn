@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BM FUN LEARN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef6ff;color:#30415c}
+header{background:#91caff;padding:25px 15px;text-align:center;border-radius:0 0 28px 28px}
+header h1{margin:0;color:#fff;font-size:30px}
+header p{color:#fff}
+main{max-width:750px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:20px;margin:15px 0;box-shadow:0 4px 12px #ccd9e8}
+button{border:0;background:#75baff;color:white;padding:13px 18px;border-radius:13px;font-size:16px;font-weight:bold;margin:5px;cursor:pointer}
+button:hover{opacity:.85}
+.pink{background:#f5a9cf}
+.yellow{background:#f5c85d;color:#55431c}
+input{padding:13px;border:2px solid #c9e2ff;border-radius:12px;font-size:16px;width:100%;margin:10px 0}
+h2{color:#5598d5}
+.option{display:block;width:100%;background:#e7f3ff;color:#345477;text-align:left}
+#game{display:none}
+.small{color:#8293a8;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌈 BM FUN LEARN</h1>
+<p>Belajar Bahasa Melayu Jadi Lebih Seronok!</p>
+</header>
+<main>
+<section id="home">
+<div class="card" style="text-align:center">
+<h2>Hai, adik-adik! 👋</h2>
+<p>Jom belajar Bahasa Melayu sambil bermain!</p>
+<input id="nama" placeholder="Masukkan nama pemain">
+<button onclick="mula()">MULA BELAJAR 🚀</button>
+</div>
+<div class="card">
+<h2>🎮 Pilih Permainan</h2>
+<button onclick="pilih('padan')">🧩 Padankan Perkataan</button>
+<button class="pink" onclick="pilih('ejaan')">✏️ Cabaran Ejaan</button>
+<button class="yellow" onclick="pilih('ayat')">📝 Susun Ayat</button>
+<button onclick="pilih('kuiz')">⭐ Kuiz BM</button>
+</div>
+<div class="card">
+<h2>🏆 Rekod Markah</h2>
+<p id="rekod">Belum ada markah.</p>
+</div>
+</section>
+
+<section id="game" class="card">
+<button onclick="balik()">← Kembali</button>
+<h2 id="tajuk"></h2>
+<p id="soalan"></p>
+<div id="pilihan"></div>
+<p id="maklum"></p>
+<p id="markah"></p>
+<button onclick="seterusnya()" id="next" style="display:none">Soalan seterusnya ➜</button>
+</section>
+</main>
+<script>
+let nama="Pemain",jenis="",n=0,skor=0;
+const data={
+padan:[
+["🍎","Apakah nama gambar ini?",["Epal","Bola","Buku"],"Epal"],
+["🐱","Apakah nama gambar ini?",["Ayam","Kucing","Ikan"],"Kucing"],
+["📚","Apakah nama gambar ini?",["Buku","Meja","Pensel"],"Buku"],
+["🌸","Apakah nama gambar ini?",["Bunga","Pokok","Daun"],"Bunga"]
+],
+ejaan:[
+["Perkataan yang betul bagi 'sekola' ialah?",["Sekolah","Sekola","Skolah"],"Sekolah"],
+["Perkataan yang betul bagi 'kawan' ialah?",["Kawann","Kawan","Kawen"],"Kawan"],
+["Perkataan yang betul bagi 'bunge' ialah?",["Bunga","Bunge","Bonga"],"Bunga"]
+],
+ayat:[
+["Susun perkataan: makan / Ali / nasi",["Ali makan nasi","Nasi Ali makan","Makan nasi Ali"],"Ali makan nasi"],
+["Susun perkataan: membaca / buku / Siti",["Buku membaca Siti","Siti membaca buku","Membaca Siti buku"],"Siti membaca buku"],
+["Susun perkataan: bola / bermain / adik",["Adik bermain bola","Bola adik bermain","Bermain bola adik"],"Adik bermain bola"]
+],
+kuiz:[
+["Apakah kata lawan bagi 'besar'?",["Kecil","Panjang","Tinggi"],"Kecil"],
+["Yang manakah kata nama?",["Berlari","Meja","Cantik"],"Meja"],
+["Apakah tanda baca di akhir ayat tanya?",["Titik (.)","Koma (,)","Tanda soal (?)"],"Tanda soal (?)"],
+["Pilih kata kerja.",["Cantik","Tidur","Merah"],"Tidur"]
+]};
+function mula(){
+nama=document.getElementById("nama").value.trim()||"Pemain";
+document.getElementById("rekod").innerText="Selamat bermain, "+nama+"!";
+}
+function pilih(j){
+jenis=j;n=0;skor=0;
+document.getElementById("home").style.display="none";
+document.getElementById("game").style.display="block";
+papar();
+}
+function papar(){
+let q=data[jenis][n];
+document.getElementById("tajuk").innerText=
+({padan:"🧩 Padankan Perkataan",ejaan:"✏️ Cabaran Ejaan",ayat:"📝 Susun Ayat",kuiz:"⭐ Kuiz BM"})[jenis];
+document.getElementById("soalan").innerText=q[1]||q[0];
+if(jenis==="padan")document.getElementById("soalan").innerText=q[0]+"  "+q[1];
+document.getElementById("maklum").innerText="";
+document.getElementById("markah").innerText="Markah: "+skor;
+document.getElementById("next").style.display="none";
+let html="";
+q[2].forEach(o=>html+='<button class="option" onclick="jawab(this)">'+o+'</button>');
+document.getElementById("pilihan").innerHTML=html;
+}
+function jawab(btn){
+let q=data[jenis][n];
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+if(btn.innerText===q[3]){
+skor+=10;
+document.getElementById("maklum").innerText="🎉 Betul! Syabas!";
+}else{
+document.getElementById("maklum").innerText="Belum tepat. Jawapan: "+q[3];
+}
+document.getElementById("markah").innerText="Markah: "+skor;
+document.getElementById("next").style.display="inline-block";
+}
+function seterusnya(){
+n++;
+if(n>=data[jenis].length){
+document.getElementById("soalan").innerText="Tahniah, "+nama+"! 🎉";
+document.getElementById("pilihan").innerHTML="";
+document.getElementById("maklum").innerText="Permainan selesai!";
+document.getElementById("markah").innerText="Markah akhir: "+skor+" / "+(data[jenis].length*10);
+document.getElementById("next").style.display="none";
+let rekod=JSON.parse(localStorage.getItem("bmrekod")||"[]");
+rekod.push({nama:nama,permainan:jenis,markah:skor});
+localStorage.setItem("bmrekod",JSON.stringify(rekod));
+document.getElementById("rekod").innerText=nama+" mendapat "+skor+" markah!";
+return;
+}
+papar();
+}
+function balik(){
+document.getElementById("game").style.display="none";
+document.getElementById("home").style.display="block";
+}
+</script>
+</body>
+</html>
